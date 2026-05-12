@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv
+env/
+venv/
+ENV/
+build/
+dist/
+*.egg-info/
+
+# Environment variables (SENSITIVE)
+.env
+
+# Database
+*.db
+*.sqlite3
+
+# Telegram Session files
+*.session
+*.session-journal
+
+# Downloads & Media
+downloads/*
+!downloads/.gitkeep
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
