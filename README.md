@@ -1,112 +1,128 @@
-# 🤖 AI Kanal Monitor Bot (SaaS)
+# AI Telegram Channel Monitor
 
-**AI Kanal Monitor** — bu Telegram kanallaridagi yangiliklarni avtomatik ravishda Sun'iy Idrok (Google Gemini) yordamida tahlil qilib, tarjima qilib va foydalanuvchining qiziqishlariga moslab yetkazib beruvchi innovatsion tizim. Ushbu loyiha bitta Telethon (eshituvchi akkaunt) va bitta Aiogram (boshqaruvchi bot) orqali ishlaydigan ko'p foydalanuvchili (SaaS) platformadir.
+**AI Telegram Channel Monitor** is a powerful Telegram bot system that tracks Telegram channels of interest to users. When new posts are published, it filters them according to user preferences using Artificial Intelligence (AI), translates them, and explains them clearly.
 
----
+The system consists of two main parts:
+1. **User Client (Telethon)**: Continuously monitors selected channels and captures new posts.
+2. **Telegram Bot (aiogram)**: Interacts with users, manages channels, and sends analyzed posts to them.
 
-## 🌟 Asosiy Imkoniyatlar
+## ✨ Key Features
 
-### 👤 Foydalanuvchilar uchun:
-- **Kanal So'rash:** O'zlari kuzatishni istagan istalgan ochiq yoki yopiq kanalni qo'shish so'rovini yuborish.
-- **Aqlli Filtr (Prompt):** Har bir kanal uchun alohida filtr o'rnatish. Masalan: *"Faqat sport haqidagi xabarlar"*, *"IT va sun'iy idrokka oid xabarlar"*. Agar post filtrga mos kelmasa, tizim uni foydalanuvchiga yubormaydi (jonga tegmaydi).
-- **O'zbek tiliga chiroyli tarjima:** AI xabarni shunchaki tarjima qilibgina qolmay, mohiyatini tushuntirib, Markdown formatda, chiroyli sarlavha bilan taqdim etadi.
-- **Oson Boshqaruv:** O'z kanallarini ko'rish va istalgan vaqtda kerakmas kanaldan obunani bekor qilish (`➖ O'chirish`).
-- **Tungi Rejim:** (Tez kunda) Tunda kelgan xabarlarni saqlab, ertalab bitta qilib xulosa ko'rinishida yuborish.
+- **Channel Monitoring**: Ability to add any public or private channel to the system and monitor them continuously.
+- **Artificial Intelligence (AI) Analysis**:
+  - High-quality automatic translation and processing of new posts.
+  - Explanation of complex terms and topics using simple, real-life examples.
+  - Supports **Gemini** (Google) and **Groq** (LLaMA, Qwen, etc.) AI models.
+- **Smart Filtering**: Each user can set their own "filter" condition for a specific channel (e.g., *only sports news* or *only about AI*). The AI system will only analyze and send posts that match the condition.
+- **Multi-User System**: A single channel can be monitored by multiple users with different filters. The system captures the post and sends an individually analyzed version to each user based on their needs.
+- **Admin Panel**:
+  - View statistics on users and channels.
+  - Send messages to all users (Broadcast).
+  - Approve or reject channel join requests.
+  - Completely remove channels from the system.
+  - Dynamically change the system's AI model (Gemini, Groq) from within the bot.
+  - Add new admins.
+- **OCR (Optical Character Recognition)**: Reads text from images using Tesseract and sends it to the AI for analysis (made optional in the code for optimization).
 
-### 🛡 Admin uchun (To'liq Nazorat):
-- **So'rovlarni Tasdiqlash/Rad etish:** Spamlarning oldini olish uchun foydalanuvchilar kanalni to'g'ridan-to'g'ri o'zlariga qo'sha olmaydi. Barcha so'rovlar adminga keladi.
-- **Xavfsiz Telethon Obunasi:** Admin so'rovni tasdiqlashdan oldin o'z akkauntidan kanalga qo'shiladi. Bu Telethon akkauntining bloklanish xavfini minimal darajaga tushiradi.
-- **Avto-Tasdiqlash (Duplikatlar):** Agar biror kanal avval kimdir tomonidan tasdiqlangan bo'lsa va bazada faol bo'lsa, keyingi shu kanalni so'raganlarga adminni bezovta qilmasdan avtomatik ruxsat beriladi.
-- **Barcha Kanallarni Boshqarish:** `🌐 Barcha kanallar` tugmasi orqali qaysi kanalda qancha obunachi borligini ko'rish.
-- **Global O'chirish (`🗑 Global o'chirish`):** Kanalni bazadan butunlay tozalab tashlash. Bunda shu kanalga obuna bo'lgan barcha foydalanuvchilarga ogohlantirish xati yuboriladi.
-- **Statistika:** Tizimda nechta obunachi, qancha kanal va nechta xabar qayta ishlanganini monitoring qilish.
-- **Xabar Tarqatish:** Bot orqali barcha foydalanuvchilarga ommaviy xabarnoma (Broadcast) yuborish.
-- **O'lik Kanallarni Tozalash:** Agar biror kanalni hamma foydalanuvchilar tark etsa, tizim adminga o'sha kanaldan (Telethondan) chiqib ketishni avtomatik tavsiya qiladi.
+## 🛠 Technology Stack
 
----
+- **Programming Language**: Python 3.10+
+- **Bot Framework**: aiogram 3.x
+- **User Client (Telegram API)**: Telethon
+- **Database**: SQLite (`aiosqlite` for asynchronous operations)
+- **ORM**: SQLAlchemy 2.0
+- **AI Integration**: `google-generativeai` (Gemini), `groq`
+- **Configuration**: `pydantic-settings`, `python-dotenv`
+- **OCR**: `pytesseract`, `Pillow`
 
-## 🛠 Texnologiyalar Steki
+## 📂 Project Structure
 
-- **Dasturlash tili:** Python 3.11+
-- **Bot kutubxonasi:** Aiogram 3.x
-- **User Client:** Telethon 1.x
-- **Ma'lumotlar Bazasi:** SQLite (Asinxron xotira: `aiosqlite`)
-- **ORM:** SQLAlchemy 2.0+
-- **Sun'iy Idrok:** Google Generative AI (Gemini 1.5 Flash)
-- **Rasmdan matn o'qish:** Tesseract OCR (`pytesseract`)
+```text
+ai_telemonitor/
+├── app/
+│   ├── core/              # Core settings (config) and logger.
+│   ├── db/                # Database models (SQLAlchemy) and connection setup.
+│   ├── services/          # Business logic:
+│   │   ├── ai_service.py  # Interacting with Gemini and Groq APIs, analyzing text.
+│   │   ├── bot_service.py # All bot commands, buttons, and admin panel.
+│   │   ├── ocr_service.py # Reading text from images (Tesseract).
+│   │   └── user_client.py # Capturing new messages from channels via Telethon.
+│   ├── utils/             # Helper functions (splitting text, etc.).
+│   ├── __init__.py
+│   └── main.py            # Main entry point to run the application.
+├── downloads/             # Folder for temporarily downloaded files.
+├── .env                   # Secret keys and settings (needs to be created).
+├── .gitignore
+├── README.md
+└── requirements.txt       # List of required Python libraries.
+```
 
----
+## ⚙️ Installation and Setup
 
-## ⚙️ Loyihani Ishga Tushirish
-
-### 1. Talablar
-Kompyuteringizda quyidagilar o'rnatilgan bo'lishi shart:
-- Python 3.11 yoki undan yuqori.
-- (Ixtiyoriy) Agar rasm ichidagi matnlarni AI ga o'qitmoqchi bo'lsangiz: Tesseract OCR o'rnatilgan va uning yo'li tizimga qo'shilgan bo'lishi kerak.
-
-### 2. O'rnatish jarayoni
-Loyihani yuklab oling va virtual muhit yarating:
+### 1. Clone the repository
 ```bash
-git clone https://github.com/your-username/ai_telemonitor.git
+git clone <repository_url>
 cd ai_telemonitor
-python -m venv venv
 ```
 
-Muhitni faollashtirish (Windows uchun):
+### 2. Create and activate a Virtual Environment
 ```bash
+python -m venv venv
+# For Windows:
 venv\Scripts\activate
+# For Linux/macOS:
+source venv/bin/activate
 ```
 
-Kerakli kutubxonalarni o'rnatish:
+### 3. Install required libraries
 ```bash
 pip install -r requirements.txt
 ```
 
-### 3. Konfiguratsiya (.env)
-Loyiha papkasida `.env` faylini yarating va o'z ma'lumotlaringizni kiriting:
+### 4. Configure Environment Variables
+Create a `.env` file in the root directory of the project and replace the values with your own:
+
 ```ini
-TELEGRAM_API_ID=sizning_api_id
-TELEGRAM_API_HASH=sizning_api_hash
-TELEGRAM_BOT_TOKEN=1234567890:AAH...bot_tokeningiz
-AI_API_KEY=AIzaSy...gemini_api_kalitingiz
-ADMIN_USER_ID=sizning_telegram_id_raqamingiz # (Misol: 123456789)
+TELEGRAM_API_ID=12345678                  # Get from my.telegram.org
+TELEGRAM_API_HASH=your_api_hash_here      # Get from my.telegram.org
+TELEGRAM_BOT_TOKEN=your_bot_token_here    # Bot token from @BotFather
+AI_API_KEY=your_gemini_api_key_here       # Gemini key from Google AI Studio
+ADMIN_USER_ID=123456789                   # Your Telegram User ID
+GROQ_API_KEY=your_groq_api_key_here       # (Optional) API key from Groq platform
+# DATABASE_URL=sqlite+aiosqlite:///./telegram_monitor.db  # (Optional)
+# TESSERACT_CMD=C:\Program Files\Tesseract-OCR\tesseract.exe # (Optional) Path to Tesseract for Windows
 ```
 
-### 4. Dasturni Ishga Tushirish
-Barcha ma'lumotlar kiritilgach, quyidagi buyruqni bering:
+> **Note:** For the system to work, you must create a bot (via BotFather) and obtain the API ID and HASH keys of your personal Telegram account from `my.telegram.org`.
+
+### 5. Install Tesseract-OCR (Optional - for image analysis)
+If you need to read text from images (OCR):
+- **Windows**: Download and install the [Tesseract installer](https://github.com/UB-Mannheim/tesseract/wiki) and set its path in the `.env` file.
+- **Linux**: `sudo apt install tesseract-ocr`
+- **macOS**: `brew install tesseract`
+
+### 6. Run the application
 ```bash
 python app/main.py
 ```
-> **Muhim:** Dasturni birinchi marta ishga tushirganingizda Terminal sizdan **Telefon raqamingizni** va Telegram ga kelgan **Tasdiqlash kodini** kiritishingizni so'raydi (Telethon seansini yaratish uchun). Bu amal bir marta qilinadi va `monitor_session.session` fayliga xavfsiz saqlanadi.
+When running for the first time, the terminal will ask for your **phone number** and the **verification code** sent to that number (and a 2FA password if enabled) to log in to your Telegram account. This is required to start the Telethon User Client.
 
 ---
 
-## 📂 Loyiha Tuzilmasi
+## 👨‍💻 User Guide
 
-```text
-ai_telemonitor/
-│
-├── app/
-│   ├── core/           # Sozlamalar va Logger (.env ni o'qiydi)
-│   ├── db/             # Ma'lumotlar bazasi modellari (SQLAlchemy)
-│   ├── services/
-│   │   ├── ai_service.py    # Gemini AI logikasi va Filtrlar
-│   │   ├── bot_service.py   # Aiogram 3 (Admin panel va interfeys)
-│   │   ├── ocr_service.py   # Rasmlardan matn o'qish (Tesseract)
-│   │   └── user_client.py   # Telethon (Kanallarni eshitish va tarqatish)
-│   ├── utils/
-│   │   └── text_utils.py    # Matnlarni va URL larni formatlash/qirqish
-│   └── main.py         # Asosiy ishga tushiruvchi fayl
-│
-├── .env                # Maxfiy kalitlar fayli (Git ga qo'shilmaydi)
-├── requirements.txt    # Kerakli modullar ro'yxati
-└── README.md           # Qo'llanma
-```
+### For Users:
+1. Open the bot and send the `/start` command.
+2. Click the **"➕ Add Channel"** (Kanal qo'shish) button and send the name (e.g., `@kunuzofficial`) or link of the channel you want to monitor.
+3. When prompted, enter a filter (e.g., *"Only IT-related news"*). If you want all messages, type *"All"* (Hammasi).
+4. The request for the channel will be sent to the admin. Once approved, the system will start sending you new messages from that channel.
 
----
+### For Admins:
+As the owner of `ADMIN_USER_ID` or an added admin, you have additional capabilities:
+- You will receive a notification whenever someone requests to monitor a new channel.
+- **IMPORTANT:** Before clicking the approve button, you must **subscribe to the channel** from your personal Telegram account (the one where the User Client is running) if it is a private channel. The bot can automatically read public channels (but it's still better to subscribe to avoid hitting limits).
+- You can manage the bot directly via Telegram using buttons like **"📊 Statistics"**, **"🤖 Change Model"**, and **"📢 Send Broadcast"**.
 
-## 📝 Formatlash va Muammolarni Hal etish
-- **HTML va Markdown muammosi:** Tizim `ParseMode.MARKDOWN` da ishlaydi. 4000 belgidan uzun AI tahlillari Markdown (masalan `*` va `_`) belgilarini "havoda qoldirmasdan" aqlli tarzda `text_utils.py` yordamida qismlarga bo'linadi va xatosiz yetkaziladi.
-- **Linklarni standartlash:** Foydalanuvchi qanday link bersa ham (`https://t.me/kunuz` yoki `t.me/kunuz`), tizim uni tozalab standart `@kunuz` formatiga o'tkazadi va bazada takrorlanishlarning oldi olinadi.
-
-**© 2026 AI Kanal Monitor Tizimi.**
+## ⚠️ Warning
+- Monitoring too many channels through the bot may cause you to hit Telegram (Telethon) API limits. Be careful about connecting hundreds of channels via a single account.
+- AI services (Gemini/Groq) have a certain amount of free request limits. If your bot scales up, you may need to upgrade to paid plans.
